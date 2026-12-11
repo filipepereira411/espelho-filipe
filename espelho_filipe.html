@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suas curtidas - SoundCloud</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  body {
+    background-color: #0b0b0c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .widget-card {
+    background-color: #c6cef5;
+    width: 100%;
+    max-width: 440px;
+    border-radius: 36px;
+    padding: 28px 30px 44px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #1a2634;
+    border: 2px solid #2b3a4a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .avatar-bag {
+    width: 26px;
+    height: 28px;
+    background: #7ef2d4;
+    border-radius: 2px 2px 5px 5px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 6px;
+  }
+  .avatar-bag::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    width: 12px;
+    height: 6px;
+    border: 2px solid #f4a261;
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+  }
+  .avatar-face {
+    width: 14px;
+    height: 8px;
+    border-bottom: 1.5px solid #1a2634;
+    border-radius: 0 0 8px 8px;
+    position: relative;
+  }
+  .avatar-face::before, .avatar-face::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    width: 2.5px;
+    height: 2.5px;
+    background: #1a2634;
+    border-radius: 50%;
+  }
+  .avatar-face::before { left: 1px; }
+  .avatar-face::after { right: 1px; }
+  .title {
+    color: #161b33;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+  }
+  .sc-logo {
+    width: 44px;
+    height: 24px;
+    fill: #161b33;
+  }
+  .artwork-box {
+    width: 255px;
+    height: 255px;
+    background-color: #ffffff;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(22, 27, 51, 0.08);
+  }
+  .chevron {
+    margin-top: 28px;
+    width: 24px;
+    height: 14px;
+    stroke: #ffffff;
+    stroke-width: 3;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    cursor: pointer;
+    opacity: 0.9;
+    transition: transform 0.2s;
+  }
+  .chevron:hover {
+    transform: translateY(-3px);
+  }
+</style>
+</head>
+<body>
+
+  <div class="widget-card">
+    <div class="header">
+      <div class="header-left">
+        <div class="avatar">
+          <div class="avatar-bag">
+            <div class="avatar-face"></div>
+          </div>
+        </div>
+        <span class="title">Suas curtidas</span>
+      </div>
+      <!-- Ícone SoundCloud -->
+      <svg class="sc-logo" viewBox="0 0 48 24">
+        <rect x="2" y="13" width="1.6" height="8" rx="0.8"/>
+        <rect x="5.2" y="11" width="1.6" height="10" rx="0.8"/>
+        <rect x="8.4" y="12" width="1.6" height="9" rx="0.8"/>
+        <rect x="11.6" y="9" width="1.6" height="12" rx="0.8"/>
+        <rect x="14.8" y="10" width="1.6" height="11" rx="0.8"/>
+        <rect x="18" y="7" width="1.6" height="14" rx="0.8"/>
+        <path d="M22.5 21h18.2c3.2 0 5.8-2.5 5.8-5.6 0-2.9-2.2-5.3-5.1-5.6-.7-3.9-4.1-6.8-8.2-6.8-3.5 0-6.5 2.1-7.8 5.2-.5-.2-1.1-.3-1.7-.3-2.5 0-4.5 2-4.5 4.5v8.6h3.3z"/>
+      </svg>
+    </div>
+
+    <div class="artwork-box">
+      <svg viewBox="0 0 300 300" width="100%" height="100%">
+        <!-- Fundo com faixa rosa à esquerda e rabiscos -->
+        <rect width="300" height="300" fill="#ffffff"/>
+        <rect x="0" y="0" width="24" height="300" fill="#f7a8e0"/>
+        <line x1="36" y1="0" x2="36" y2="300" stroke="#f7a8e0" stroke-width="5"/>
+        
+        <!-- Texto/Rabiscos de fundo rosa claro -->
+        <g fill="none" stroke="#f7a8e0" stroke-width="4" stroke-linecap="round">
+          <path d="M165 55 c5-10 12-5 10 8 M185 50 c8-5 12 10 3 14 M225 45 h20 M235 45 v22 M260 40 v25 M272 40 v25 M284 48 v17 M292 50 l5 15 l5-15"/>
+          <path d="M152 105 c6-6 12 0 5 8 l-6 6 h13 M172 105 c6-6 12 0 5 8 l-6 6 h13"/>
+          <path d="M282 95 c8-4 12 6 4 12 M280 135 c8 0 12 10 4 14 c-8 4-12-10-4-14"/>
+        </g>
+
+        <!-- PERSONAGEM 1 (ESQUERDA - AZUL) -->
+        <!-- Chifre -->
+        <polygon points="118,52 136,12 134,58" fill="#ffe64d" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+        <line x1="124" y1="39" x2="135" y2="42" stroke="#111" stroke-width="2.5"/>
+        <line x1="129" y1="26" x2="135" y2="28" stroke="#111" stroke-width="2.5"/>
+
+        <!-- Orelha traseira rosa -->
+        <path d="M72 68 C52 85, 50 135, 62 145 C72 152, 76 115, 78 85 Z" fill="#ff66c4" stroke="#111" stroke-width="3.5"/>
+
+        <!-- Corpo e Pernas Azuis -->
+        <path d="M75 110 L75 235 Q98 242 118 232 L118 115 Z" fill="#5ce1e6" stroke="#111" stroke-width="3.5"/>
+        <rect x="80" y="232" width="11" height="45" fill="#5ce1e6" stroke="#111" stroke-width="3.5"/>
+        <rect x="96" y="232" width="11" height="45" fill="#5ce1e6" stroke="#111" stroke-width="3.5"/>
+
+        <!-- Rabo Rosa -->
+        <path d="M75 215 C52 210, 48 228, 65 230 C52 238, 62 248, 76 238 Z" fill="#ff66c4" stroke="#111" stroke-width="3.5"/>
+
+        <!-- Cabeça Azul -->
+        <ellipse cx="102" cy="82" rx="42" ry="34" transform="rotate(-12 102 82)" fill="#5ce1e6" stroke="#111" stroke-width="3.5"/>
+        
+        <!-- Olho Amarelo -->
+        <path d="M122 65 C135 64, 142 75, 138 88 C131 92, 121 89, 120 78 Z" fill="#ffe64d" stroke="#111" stroke-width="3.5"/>
+        <ellipse cx="133" cy="77" rx="4.5" ry="9" fill="#111"/>
+
+        <!-- Orelha dianteira rosa -->
+        <path d="M88 78 C78 110, 82 162, 95 166 C108 168, 106 112, 98 80 Z" fill="#ff66c4" stroke="#111" stroke-width="3.5"/>
+
+        <!-- Asa Amarela -->
+        <path d="M82 145 L22 148 L48 164 L18 175 L52 184 L26 202 L85 186 Z" fill="#ffe64d" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+
+        <!-- Braço Azul estendido -->
+        <path d="M105 135 C120 178, 165 182, 182 152 C188 140, 175 135, 168 148 C156 168, 128 162, 118 132" fill="#5ce1e6" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>
+
+        <!-- PERSONAGEM 2 (DIREITA - ROSA) -->
+        <!-- Chifre -->
+        <polygon points="200,52 208,16 216,52" fill="#ffe64d" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+        <line x1="203" y1="39" x2="213" y2="39" stroke="#111" stroke-width="2.5"/>
+        <line x1="206" y1="28" x2="211" y2="28" stroke="#111" stroke-width="2.5"/>
+
+        <!-- Asa Amarela Direita -->
+        <path d="M235 150 L282 145 L268 162 L288 172 L265 182 L280 194 L235 182 Z" fill="#ffe64d" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+
+        <!-- Pernas e Corpo Rosa -->
+        <rect x="192" y="195" width="12" height="85" fill="#ff66c4" stroke="#111" stroke-width="3.5"/>
+        <rect x="214" y="195" width="12" height="85" fill="#ff66c4" stroke="#111" stroke-width="3.5"/>
+        <path d="M188 112 L232 112 L234 202 Q210 212 188 202 Z" fill="#ff66c4" stroke="#111" stroke-width="3.5"/>
+
+        <!-- Rabo Azul -->
+        <path d="M233 190 C248 186, 250 198, 240 202 C248 208, 242 216, 232 208 Z" fill="#5ce1e6" stroke="#111" stroke-width="3.5"/>
+
+        <!-- Coração Azul no Peito -->
+        <path d="M210 132 C204 123, 193 128, 196 139 C199 147, 210 156, 210 156 C210 156, 221 147, 224 139 C227 128, 216 123, 210 132 Z" fill="#5ce1e6" stroke="#111" stroke-width="3"/>
+
+        <!-- Cabeça Rosa -->
+        <ellipse cx="210" cy="82" rx="36" ry="30" fill="#ff66c4" stroke="#111" stroke-width="3.5"/>
+
+        <!-- Olhos Amarelos -->
+        <ellipse cx="195" cy="78" rx="9" ry="12" fill="#ffe64d" stroke="#111" stroke-width="3"/>
+        <ellipse cx="197" cy="78" rx="4.5" ry="9" fill="#111"/>
+        <ellipse cx="222" cy="78" rx="9" ry="12" fill="#ffe64d" stroke="#111" stroke-width="3"/>
+        <ellipse cx="220" cy="78" rx="4.5" ry="9" fill="#111"/>
+
+        <!-- Boca -->
+        <path d="M203 95 Q206 99 209 95 Q212 99 215 95" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- Orelhas Azuis -->
+        <path d="M178 72 C168 102, 168 148, 178 152 C186 154, 186 105, 184 78 Z" fill="#5ce1e6" stroke="#111" stroke-width="3.5"/>
+        <path d="M236 72 C246 102, 250 152, 240 156 C230 158, 230 105, 232 78 Z" fill="#5ce1e6" stroke="#111" stroke-width="3.5"/>
+
+        <!-- Braço Rosa segurando a mão -->
+        <path d="M190 128 C184 148, 184 168, 192 172" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Seta inferior -->
+  <svg class="chevron" viewBox="0 0 24 14">
+    <polyline points="2 12 12 2 22 12"/>
+  </svg>
+
+</body>
+</html>
